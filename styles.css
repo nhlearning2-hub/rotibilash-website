@@ -201,3 +201,8 @@ a, button, summary { -webkit-tap-highlight-color: #ddc8a82e; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Rotibilash brand lockup */
+.brand { gap: 0; }
+.brand::before { content: ''; display: block; width: clamp(145px, 42vw, 190px); aspect-ratio: 5 / 1; background: url('/rotibilash-logo.png') center / contain no-repeat; }
+.brand > img, .brand > span { display: none; }
