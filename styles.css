@@ -230,3 +230,5 @@ a, button, summary { -webkit-tap-highlight-color: #ddc8a82e; }
 @media (min-width: 760px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .lingerie-detail .catalogue-image img { aspect-ratio: 1; object-fit: contain; }
+
+.product-concept-detail .catalogue-image img { aspect-ratio: 1; object-fit: contain; }
