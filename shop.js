@@ -28,23 +28,3 @@ menu?.addEventListener("keydown", (event) => {
     menu.querySelector("summary").focus();
   }
 });
-
-for (const gallery of document.querySelectorAll(".source-photo.detail-gallery")) {
-  const stage = gallery.querySelector(".source-photo-stage");
-  const scenes = gallery.querySelector(".photo-scenes");
-
-  if (!stage || !scenes) {
-    continue;
-  }
-
-  const buttons = scenes.querySelectorAll("button[data-scene-choice]");
-  scenes.hidden = false;
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      stage.dataset.scene = button.dataset.sceneChoice;
-      for (const choice of buttons) {
-        choice.setAttribute("aria-pressed", String(choice === button));
-      }
-    });
-  }
-}
