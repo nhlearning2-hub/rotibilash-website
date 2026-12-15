@@ -232,3 +232,26 @@ a, button, summary { -webkit-tap-highlight-color: #ddc8a82e; }
 .lingerie-detail .catalogue-image img { aspect-ratio: 1; object-fit: contain; }
 
 .product-concept-detail .catalogue-image img { aspect-ratio: 1; object-fit: contain; }
+
+.source-photo-stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 11%;
+  background: #3e1420 url('/catalogue-media/oxblood-product-backdrop.webp') center / cover;
+}
+
+.source-photo-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 1px solid #d8b98b;
+  border-radius: .25rem;
+  background: #fff;
+  box-shadow: 0 .4rem 1.3rem #20080e8a;
+}
+
+.source-price { color: var(--accent); }
+.detail-status .source-price { margin-right: .4rem; font-size: 1.35rem; }
