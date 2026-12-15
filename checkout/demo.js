@@ -3,7 +3,7 @@ const quantity = document.querySelector("#demo-quantity");
 const zone = document.querySelector("#demo-zone");
 const confirmation = document.querySelector("#demo-confirmation");
 const unitPrice = 90;
-const deliveryFees = { inside: 60, outside: 120 };
+const deliveryFees = { inside: 80, outside: 160 };
 const taka = amount => `৳${amount}`;
 
 function updateSummary() {
