@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171716">
+<meta name="description" content="Try the Rotibilash Cash on Delivery checkout with sample details.">
+<title>Demo Checkout | Rotibilash</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/checkout/demo.css">
+<script src="/checkout/demo.js" defer></script>
+<link rel="icon" type="image/png" href="/mark.png">
+<link rel="preload" href="/fonts/bodoni-moda-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/shop.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Rotibilash home"><img src="/mark.png" width="38" height="38" alt=""><span>Rotibilash</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/collections/" aria-current="true">Shop</a><a href="/gifts/">Gifts</a><a href="/guide/">Buying Guide</a><a href="/about/">About</a></nav>
+    <a class="header-help glass" href="/help/">Help</a>
+    <details class="mobile-menu"><summary>Menu<span aria-hidden="true"></span></summary>
+      <nav class="glass mobile-nav" aria-label="Mobile navigation"><a href="/collections/" aria-current="true">Shop</a><a href="/gifts/">Gifts</a><a href="/guide/">Buying Guide</a><a href="/about/">About</a><a href="/help/">Help</a></nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap checkout">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/products/condoms/premium-ultra-thin-condoms/">Back to product</a><span aria-current="page">Checkout</span>
+  </nav>
+  <header class="checkout-heading">
+    <p class="eyebrow">Checkout demo</p>
+    <h1 id="checkout-title">Cash on Delivery</h1>
+    <p class="detail-status muted">Use sample details only. This demo keeps your entries in this page. No order is sent, no payment is collected and nothing is shipped.</p>
+  </header>
+  <noscript><p class="glass checkout-panel">Enable JavaScript to try the checkout demo.</p></noscript>
+  <form id="demo-order" hidden>
+    <section class="glass checkout-panel order-details" aria-labelledby="delivery-title">
+      <div class="checkout-row">
+        <h2 id="delivery-title">Delivery details</h2>
+        <button type="button" class="button secondary" id="sample-details">Use sample details</button>
+      </div>
+      <label for="demo-name">Full name</label>
+      <input id="demo-name" autocomplete="off" maxlength="100" required placeholder="Sample Customer">
+      <label for="demo-phone">Bangladeshi mobile number</label>
+      <input id="demo-phone" type="tel" inputmode="tel" autocomplete="off" required maxlength="14" pattern="(?:01[3-9][0-9]{8}|[+]8801[3-9][0-9]{8})" aria-describedby="demo-phone-hint" placeholder="01700000000">
+      <small id="demo-phone-hint">Example: 01700000000</small>
+      <label for="demo-address">Delivery address</label>
+      <textarea id="demo-address" autocomplete="off" maxlength="250" required rows="3" placeholder="Demo House, Sample Road"></textarea>
+      <label for="demo-zone">Delivery area</label>
+      <select id="demo-zone">
+        <option value="inside">Inside Dhaka</option>
+        <option value="outside">Outside Dhaka</option>
+      </select>
+    </section>
+    <section class="glass checkout-panel order-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Order summary</h2>
+      <div class="checkout-product">
+        <img src="/catalogue-media/smc-xtreme-ultra-thin-3-pack.webp" width="72" height="72" alt="">
+        <div><p>SMC Xtreme Ultra Thin Condom (3-Pack)</p><p class="muted">৳90 per pack · Demo price</p></div>
+      </div>
+      <label for="demo-quantity">Quantity</label>
+      <select id="demo-quantity">
+        <option value="1">1 pack</option><option value="2">2 packs</option><option value="3">3 packs</option><option value="4">4 packs</option><option value="5">5 packs</option>
+      </select>
+      <dl class="checkout-totals" aria-live="polite" aria-atomic="true">
+        <div><dt>Subtotal</dt><dd id="demo-subtotal">৳90</dd></div>
+        <div><dt>Demo delivery</dt><dd id="demo-delivery">৳60</dd></div>
+        <div><dt>Total on delivery</dt><dd id="demo-total">৳150</dd></div>
+      </dl>
+      <p class="checkout-payment">Payment method <strong>Cash on Delivery</strong></p>
+      <button type="submit" class="button">Place Demo Order</button>
+    </section>
+  </form>
+  <section class="glass checkout-panel checkout-confirmation" id="demo-confirmation" aria-labelledby="confirmation-title" hidden>
+    <p class="eyebrow">Demo complete</p>
+    <h2 id="confirmation-title" tabindex="-1">Demo order confirmed</h2>
+    <p id="demo-reference"></p>
+    <dl class="checkout-totals">
+      <div><dt>Item</dt><dd>SMC Xtreme 3-Pack</dd></div>
+      <div><dt>Quantity</dt><dd id="confirmed-quantity"></dd></div>
+      <div><dt>Delivery area</dt><dd id="confirmed-zone"></dd></div>
+      <div><dt>Cash on Delivery total</dt><dd id="confirmed-total"></dd></div>
+    </dl>
+    <p class="muted">This reference is for the demo. No order was sent.</p>
+    <a class="button secondary" href="/products/condoms/premium-ultra-thin-condoms/">Back to product</a>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div><a class="brand" href="/" aria-label="Rotibilash home"><img src="/mark.png" width="38" height="38" alt=""><span>Rotibilash</span></a><p>Intimate wellness &amp; gifts for adults in Bangladesh.</p></div>
+    <nav aria-label="Footer navigation"><a href="/collections/">Collections</a><a href="/gifts/">Gift Guide</a><a href="/guide/">Buying Guide</a><a href="/help/">Ordering &amp; Delivery</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+    <p class="footer-age">18+ · Bangladesh</p>
+  </div>
+</footer>
+</body>
+</html>
