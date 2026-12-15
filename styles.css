@@ -244,3 +244,17 @@ a, button, summary { -webkit-tap-highlight-color: #ddc8a82e; }
 
 .source-price { color: var(--accent); }
 .detail-status .source-price { margin-right: .4rem; font-size: 1.35rem; }
+
+.white-cutout-stage { background: #fff; aspect-ratio: 1; }
+.catalogue-image .white-cutout-stage .white-cutout {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  -webkit-mask: var(--white-cutout) center / 100% 100% no-repeat;
+  mask: var(--white-cutout) center / 100% 100% no-repeat;
+}
+.white-cutout[data-white-cutout="compact-shared-use-massager"] { --white-cutout: url("/catalogue-media/white-mask-compact-shared-use-massager.svg"); }
+.white-cutout[data-white-cutout="remote-controlled-couples-massager"] { --white-cutout: url("/catalogue-media/white-mask-remote-controlled-couples-massager.svg"); }
+.white-cutout[data-white-cutout="palm-sized-massager"] { --white-cutout: url("/catalogue-media/white-mask-palm-sized-massager.svg"); }
