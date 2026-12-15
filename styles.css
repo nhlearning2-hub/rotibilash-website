@@ -234,24 +234,159 @@ a, button, summary { -webkit-tap-highlight-color: #ddc8a82e; }
 .product-concept-detail .catalogue-image img { aspect-ratio: 1; object-fit: contain; }
 
 .source-photo-stage {
-  display: grid;
-  place-items: center;
+  --scene-background: url('/catalogue-media/editorial-rose.webp');
+  --scene-floor: 20%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   aspect-ratio: 1;
-  padding: 11%;
-  background: #3e1420 url('/catalogue-media/oxblood-product-backdrop.webp') center / cover;
+  background: #562338 var(--scene-background) center / cover no-repeat;
 }
-
-.source-photo-stage img {
+.source-photo-stage[data-scene="velvet"] {
+  --scene-background: url('/catalogue-media/editorial-velvet.webp');
+  --scene-floor: 20%;
+}
+.source-photo-stage[data-scene="satin"] {
+  --scene-background: url('/catalogue-media/editorial-satin.webp');
+  --scene-floor: 19%;
+  background-color: #ddc0a2;
+}
+.source-photo-stage[data-scene="amber"] {
+  --scene-background: url('/catalogue-media/editorial-amber.webp');
+  --scene-floor: 18%;
+  background-color: #2b111c;
+}
+.source-photo-stage::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 25%;
+  right: 25%;
+  bottom: calc(var(--scene-floor) - 2%);
+  height: 5%;
+  border-radius: 50%;
+  background: #1a080dc7;
+  filter: blur(clamp(3px, .9vw, 10px));
+  opacity: .48;
+}
+.catalogue-image.source-photo .editorial-pack {
+  position: absolute;
   display: block;
-  width: 100%;
+  left: var(--pack-left, 50%);
+  bottom: calc(var(--scene-floor) - var(--pack-bottom-gap, 0%));
+  width: var(--pack-size, 72%);
   height: auto;
   aspect-ratio: 1;
+  translate: -50% 0;
   object-fit: contain;
-  border: 1px solid #d8b98b;
-  border-radius: .25rem;
-  background: #fff;
-  box-shadow: 0 .4rem 1.3rem #20080e8a;
+  -webkit-mask: var(--pack-matte) center / 100% 100% no-repeat;
+  mask: var(--pack-matte) center / 100% 100% no-repeat;
+}
+.photo-scenes:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .2rem 0 .55rem;
+}
+.photo-scenes button {
+  min-height: 44px;
+  padding: .32rem .55rem;
+  font: inherit;
+  color: var(--ink);
+  background: #1f1a1d;
+  border: 1px solid #c3a38162;
+  border-radius: .28rem;
+  cursor: pointer;
+}
+.photo-scenes button[aria-pressed="true"] {
+  background: #e4d2b7;
+  color: #251521;
+  border-color: #e4d2b7;
 }
 
 .source-price { color: var(--accent); }
 .detail-status .source-price { margin-right: .4rem; font-size: 1.35rem; }
+
+.source-photo-stage[data-pack="durex-bullet"] {
+  --pack-matte: url("/catalogue-media/matte-durex-bullet.svg");
+  --pack-size: 74.44%;
+  --pack-left: 50.00%;
+  --pack-bottom-gap: 3.72%;
+}
+
+.source-photo-stage[data-pack="durex-h2o"] {
+  --pack-matte: url("/catalogue-media/matte-durex-h2o.svg");
+  --pack-size: 72.76%;
+  --pack-left: 49.62%;
+  --pack-bottom-gap: 3.33%;
+}
+
+.source-photo-stage[data-pack="durex-sachets"] {
+  --pack-matte: url("/catalogue-media/matte-durex-sachets.svg");
+  --pack-size: 87.15%;
+  --pack-left: 49.73%;
+  --pack-bottom-gap: 9.99%;
+}
+
+.source-photo-stage[data-pack="durex-vibe"] {
+  --pack-matte: url("/catalogue-media/matte-durex-vibe.svg");
+  --pack-size: 86.68%;
+  --pack-left: 51.54%;
+  --pack-bottom-gap: 11.56%;
+}
+
+.source-photo-stage[data-pack="eazy-jelly"] {
+  --pack-matte: url("/catalogue-media/matte-eazy-jelly.svg");
+  --pack-size: 90.31%;
+  --pack-left: 48.68%;
+  --pack-bottom-gap: 27.28%;
+}
+
+.source-photo-stage[data-pack="femfresh"] {
+  --pack-matte: url("/catalogue-media/matte-femfresh.svg");
+  --pack-size: 73.42%;
+  --pack-left: 48.47%;
+  --pack-bottom-gap: 3.37%;
+}
+
+.source-photo-stage[data-pack="hero"] {
+  --pack-matte: url("/catalogue-media/matte-hero.svg");
+  --pack-size: 74.10%;
+  --pack-left: 47.53%;
+  --pack-bottom-gap: 4.48%;
+}
+
+.source-photo-stage[data-pack="okamoto"] {
+  --pack-matte: url("/catalogue-media/matte-okamoto.svg");
+  --pack-size: 76.39%;
+  --pack-left: 44.99%;
+  --pack-bottom-gap: 3.18%;
+}
+
+.source-photo-stage[data-pack="panther"] {
+  --pack-matte: url("/catalogue-media/matte-panther.svg");
+  --pack-size: 72.11%;
+  --pack-left: 50.68%;
+  --pack-bottom-gap: 2.40%;
+}
+
+.source-photo-stage[data-pack="romantica"] {
+  --pack-matte: url("/catalogue-media/matte-romantica.svg");
+  --pack-size: 85.67%;
+  --pack-left: 50.09%;
+  --pack-bottom-gap: 10.17%;
+}
+
+.source-photo-stage[data-pack="ry-jelly"] {
+  --pack-matte: url("/catalogue-media/matte-ry-jelly.svg");
+  --pack-size: 83.10%;
+  --pack-left: 47.49%;
+  --pack-bottom-gap: 6.75%;
+}
+
+.source-photo-stage[data-pack="xtreme"] {
+  --pack-matte: url("/catalogue-media/matte-xtreme.svg");
+  --pack-size: 81.42%;
+  --pack-left: 49.66%;
+  --pack-bottom-gap: 5.60%;
+}
